@@ -1,2 +1,6 @@
 # Heart-Disease-Prediction
-Day 1-5AI/ML classification project
+##Target -> What do we predict?
+##Task -> What type of problem?
+##Feature -> What clues do we have?
+##Measure ->How do we know it works?
+##User -> who uses the result?
