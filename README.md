@@ -1,128 +1,183 @@
-Heart Disease Detection
+# Heart Disease Detection Using Machine Learning
 
-A machine learning project that predicts whether a patient may be at
-risk of heart disease based on basic medical test values.
+A machine learning application that predicts whether a person may have heart disease or not based on their medical details.
 
-Live app: Coming soon
-Dataset: Heart Disease Dataset (Kaggle)
+**Application:** Streamlit Web Application  
+**Dataset:** Heart Disease Dataset (`heart.csv`)  
+**Task:** Binary Classification
 
-Problem
+## 1. Problem Statement
 
-Heart disease is a serious health problem. Identifying possible risk
-early can help people seek medical advice. This project uses machine
-learning to predict whether a patient may have heart disease based on
-the medical details provided.
+Heart disease is one of the major health problems affecting people. Identifying the possibility of heart disease at an early stage is important. This project uses machine learning algorithms to analyse patient medical information and predict whether heart disease may be present or not.
 
-Data
+## 2. Objectives
 
--   Dataset file: heart.csv
--   Dataset source: Heart Disease Dataset from Kaggle
--   The dataset contains patient medical details and a target column
-    used for prediction.
--   Input features may include age, cholesterol, chest pain type, blood
-    pressure and other medical measurements.
--   The exact number of rows, columns and target values should be added
-    after checking heart.csv.
+- To analyse the heart disease dataset.
+- To understand different medical features.
+- To train and compare machine learning classification models.
+- To identify the best-performing model.
+- To develop a simple web application for heart disease prediction.
 
-What I did
+## 3. Dataset
 
-1.  Explored the dataset using pandas.
-2.  Analysed medical features such as age, cholesterol and chest pain
-    type in relation to the target.
-3.  Prepared the data by handling categorical values, scaling features
-    where required, and splitting it into training and testing sets.
-4.  Trained three machine learning models: Logistic Regression,
-    K-Nearest Neighbours (KNN) and Random Forest.
-5.  Compared the models using accuracy, recall and ROC-AUC.
-6.  Saved the selected model and built a Streamlit application to make
-    predictions from user-entered medical values.
+**Dataset name:** Heart Disease Dataset
 
-Charts
+**File name:** heart.csv
 
-Add your project charts in the images/ folder and update the image names
-below.
+**Dataset size:** 1025 rows and 14 columns before removing duplicates.
 
-[Age, cholesterol and chest pain analysis]
+**Input features:** 13 medical features.
 
-[Model comparison]
+**Target column:** target
 
-[Confusion matrix]
+The dataset contains the following features:
 
-Results
+- Age
+- Sex
+- Chest Pain Type (cp)
+- Resting Blood Pressure (trestbps)
+- Cholesterol (chol)
+- Fasting Blood Sugar (fbs)
+- Resting ECG (restecg)
+- Maximum Heart Rate (thalach)
+- Exercise Induced Angina (exang)
+- Oldpeak
+- Slope
+- Major Vessels (ca)
+- Thalassemia (thal)
 
-Add the actual results from your model evaluation. Do not enter
-estimated values.
+**Target values:**
+- 0 – No Heart Disease
+- 1 – Heart Disease
 
-  Model                     Accuracy       Recall      ROC-AUC
-  --------------------- ------------ ------------ ------------
-  Logistic Regression     Add result   Add result   Add result
-  KNN                     Add result   Add result   Add result
-  Random Forest           Add result   Add result   Add result
+## 4. Data Preparation
 
-Best model: Add the model that performed best on your test data and
-explain why, considering recall and ROC-AUC as well as accuracy.
+The dataset was loaded using Pandas.
 
-My findings
+- Checked missing values.
+- Identified duplicate records.
+- Removed duplicate records using `drop_duplicates()`.
+- Converted target values into meaningful labels.
+- Separated input features and target values.
+- Applied StandardScaler for feature scaling.
 
--   Age, cholesterol and chest pain type were explored to understand
-    their relationship with the heart disease target.
--   Three machine learning models were trained and compared using
-    accuracy, recall and ROC-AUC.
--   Add two or three findings from your actual charts and model results.
+After removing duplicate records, the dataset contained 302 rows and 14 columns.
 
-App
+## 5. Machine Learning Models
 
-The Streamlit app allows a user to enter medical details and receive a
-model prediction about the possibility of heart disease.
+Three machine learning classification algorithms were used:
 
-[Heart Disease Detection app]
+1. **Naive Bayes:** Predicts the possibility of heart disease using probability.
+2. **Logistic Regression:** Classifies patients into heart disease or no heart disease.
+3. **Linear SVM:** Finds the best decision boundary to classify patients into two categories.
 
-Important: This application is for educational purposes only. It is not
-a medical device and cannot diagnose heart disease. The prediction
-should not replace advice, diagnosis or treatment from a qualified
-healthcare professional.
+## 6. Model Results
 
-How to run
+The models were evaluated using accuracy, precision, recall and F1-score.
 
-Install the required Python libraries:
+| Model | Accuracy | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| Linear SVM | 0.820 | 0.824 | 0.848 | 0.836 |
+| Naive Bayes | 0.787 | 0.794 | 0.818 | 0.806 |
+| Logistic Regression | 0.787 | 0.794 | 0.818 | 0.806 |
 
-    pip install -r requirements.txt
+**Best Model:** Linear SVM
 
-Run the Streamlit application:
+Linear SVM achieved the highest F1-score of 0.836 and an accuracy of 82%. Therefore, it was selected as the best-performing model in this experiment.
 
-    streamlit run app.py
+## 7. Application
 
-Files
+The project uses Streamlit to create a simple web application.
 
--   heart_disease_detection.ipynb – notebook for data loading,
-    exploration, preprocessing, model training and evaluation.
--   app.py – Streamlit application.
--   heart.csv – heart disease dataset.
--   heart_model.pkl – saved trained model (use your actual model
-    filename).
--   scaler.pkl – saved scaler, if scaling is used by the selected model.
--   requirements.txt – required Python libraries.
--   images/ – project charts and app screenshot.
+Users can enter the following patient details:
 
-Tools
+- Age
+- Sex
+- Chest Pain Type
+- Resting Blood Pressure
+- Cholesterol
+- Fasting Blood Sugar
+- Resting ECG
+- Maximum Heart Rate
+- Exercise Induced Angina
+- Oldpeak
+- Slope
+- Major Vessels
+- Thalassemia
 
-Python, pandas, scikit-learn, Matplotlib, Seaborn, Streamlit, Jupyter
-Notebook and GitHub.
+After entering the details, users can click the **Predict Heart Disease** button.
 
-Project plan
+The application displays one of the following results:
 
--   Milestone 1: Exploratory data analysis of age, cholesterol and chest
-    pain type against the target.
--   Milestone 2: Scaling, encoding and train-test split.
--   Milestone 3: Train Logistic Regression, KNN and Random Forest;
-    compare accuracy, recall and ROC-AUC.
--   Milestone 4: Build a Streamlit heart disease risk checker with a
-    clear medical disclaimer.
--   Milestone 5: Prepare the project report, GitHub repository and
-    demonstration.
+- **Heart Disease:** The model predicts possible presence of heart disease.
+- **No Heart Disease:** The model predicts no heart disease.
 
-Advanced goal: Explain individual predictions using SHAP values, if time
-and project requirements allow.
+## 8. Technologies Used
 
-Built by [Your Name], [Your Course/College], during [Project
-Training/Academic Year].
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Streamlit
+- Joblib
+- Jupyter Notebook
+
+## 9. Project Files
+
+- `Heart-disease-modeling.ipynb` – Used for data analysis, training and testing machine learning models.
+- `app/app.py` – Main Streamlit application.
+- `app/heart_disease_model.pkl` – Saved trained machine learning model.
+- `app/scaler.pkl` – Saved feature scaling object.
+- `requirements.txt` – Contains the required Python libraries.
+- `heart.csv` – Heart disease dataset used for model development.
+
+## 10. Installation and Execution
+
+### Step 1: Install required libraries
+
+Open the terminal and navigate to the app folder:
+
+```bash
+cd /d "C:\Users\Dell\Desktop\Heart-Disease-Prediction\app"
+```
+
+Install the required libraries:
+
+```bash
+pip install -r ..\requirements.txt
+```
+
+### Step 2: Run the Streamlit application
+
+```bash
+streamlit run app.py
+```
+
+### Step 3: Open the application
+
+The application will open in your web browser.
+
+Enter the patient's medical details and click the Predict Heart Disease button to view the prediction.
+
+## 11. Conclusion
+
+The Heart Disease Detection project was developed using machine learning classification algorithms. Different models were trained and compared to identify the best-performing model. Linear SVM achieved the highest F1-score among the tested models. The Streamlit application provides a simple interface to enter medical details and view the model's prediction.
+
+## 12. Limitations
+
+- Prediction depends on the quality of the dataset.
+- The model uses a limited number of medical features.
+- Predictions may not be accurate for every patient.
+- The application cannot replace professional medical diagnosis.
+
+## 13. Future Work
+
+- Use larger and more updated medical datasets.
+- Improve prediction performance.
+- Include additional medical features.
+- Develop a mobile application.
+- Explore advanced machine learning and deep learning algorithms.
+
+**Disclaimer:** This project is developed for educational purposes only. It is not a medical diagnosis system and should not replace professional medical advice.
